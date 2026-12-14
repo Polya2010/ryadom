@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вопросы и ответы — Рядом</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="/" class="logo">рядом</a>
+            <nav class="main-nav">
+                <a href="/dashboard">Кабинет</a>
+                <a href="/requests">Заявки</a>
+            </nav>
+            <nav id="header-nav" class="user-nav"></nav>
+        </div>
+    </header>
+
+    <main id="app">
+        <div class="container narrow">
+            <h1>Отвечаем честно</h1>
+            <p class="section-sub">Частые вопросы</p>
+            <p>Собрали главное, чтобы вам было проще сделать первый шаг.</p>
+
+            <div class="faq-list">
+                <details class="faq-item"><summary>Кто может обратиться за помощью?</summary><p>Пациент, которому требуется бытовая помощь или поддержка, может оставить заявку через личный кабинет. Перед организацией помощи необходимо убедиться, что выбранный формат допустим в госпитале.</p></details>
+                <details class="faq-item"><summary>Как стать волонтёром?</summary><p>Зарегистрируйтесь, выберите роль волонтёра, ознакомьтесь с правилами проекта и пройдите предусмотренную проверку. После этого вам будут доступны подходящие заявки.</p></details>
+                <details class="faq-item"><summary>Как доставляются вещи в госпиталь?</summary><p>В заявке указываются необходимые вещи и предпочтительный способ передачи. Передача непосредственно в палату возможна только там, где это разрешено.</p></details>
+                <details class="faq-item"><summary>Можно ли организовать прогулку?</summary><p>Да, если прогулка допустима для пациента, согласована с медицинским персоналом и соответствует правилам учреждения. Волонтёр не принимает медицинских решений.</p></details>
+                <details class="faq-item"><summary>Что происходит с моими персональными данными?</summary><p>Данные используются только для организации помощи. Не указывайте в заявках диагнозы, сведения о лечении и другую медицинскую информацию.</p></details>
+                <details class="faq-item"><summary>Что делать, если волонтёр не может выполнить заявку?</summary><p>Волонтёр может отказаться от взятой в работу заявки, указав причину. Заявка возвращается в список доступных. Пациент получает уведомление об изменении статуса.</p></details>
+                <details class="faq-item"><summary>Можно ли обратиться за срочной медицинской помощью?</summary><p>Платформа не является службой экстренной или медицинской помощи. При неотложной ситуации обратитесь к медицинскому персоналу или в экстренную службу.</p></details>
+                <details class="faq-item"><summary>На чём зарабатывает платформа?</summary><p>Пациенты и волонтёры не платят за использование платформы. Устойчивость проекта строится на грантах, партнёрских программах и размещении рекламы. Мы не продаём персональные данные.</p></details>
+                <details class="faq-item"><summary>Как пациент и волонтёр общаются между собой?</summary><p>После того как волонтёр взял заявку в работу, у обоих участников появляется личный чат по этой заявке. Чат видят только пациент, волонтёр и координатор проекта.</p></details>
+            </div>
+
+            <!-- Исправление из Ивахненко.docx: возможность задать свой вопрос -->
+            <h2 style="margin-top:3rem">Задать свой вопрос</h2>
+            <form id="question-form" class="form">
+                <div class="form-field">
+                    <label>Ваш вопрос</label>
+                    <textarea name="question" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Отправить вопрос</button>
+                <div class="form-success" id="q-success"></div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <a href="/" class="btn btn-ghost">Вернуться на сайт</a>
+            <p>© 2025 Рядом.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="/js/api.js"></script>
+    <script type="module" src="/js/app.js"></script>
+    <script type="module" src="/js/faq.js"></script>
+</body>
+</html>

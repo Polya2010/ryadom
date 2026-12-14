@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новая заявка — Рядом</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="/" class="logo">рядом</a>
+            <nav class="main-nav">
+                <a href="/dashboard">Кабинет</a>
+                <a href="/requests">Заявки</a>
+            </nav>
+            <nav id="header-nav" class="user-nav"></nav>
+        </div>
+    </header>
+
+    <main id="app">
+        <div class="container narrow">
+            <h1>Новая заявка</h1>
+            <p class="section-sub">Опишите, чем нужна помощь</p>
+            <p>Чем понятнее просьба, тем проще волонтёру откликнуться.</p>
+            <p class="hint">Пожалуйста, не добавляйте медицинские документы, диагнозы и другие чувствительные сведения.</p>
+
+            <form id="request-form" class="form">
+                <div class="form-field">
+                    <label>Коротко о просьбе *</label>
+                    <input name="title" required maxlength="200" placeholder="Например: Забрать посылку из ПВЗ">
+                </div>
+                <div class="form-field">
+                    <label>Категория *</label>
+                    <select name="category" required>
+                        <option value="">Выберите категорию</option>
+                        <option value="delivery">Передача вещей</option>
+                        <option value="parcel">Доставка посылки</option>
+                        <option value="walk">Прогулка</option>
+                        <option value="talk">Общение и поддержка</option>
+                        <option value="other">Другое</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label>Желаемая дата</label>
+                    <input type="date" name="desired_date">
+                </div>
+                <div class="form-field">
+                    <label>Что нужно сделать? *</label>
+                    <textarea name="description" rows="5" required placeholder="Опишите детали..."></textarea>
+                </div>
+
+                <!-- Исправление из Ивахненко.docx: увеличенное поле + подробная подсказка -->
+                <div class="form-field">
+                    <label>Как согласовать передачу?</label>
+                    <textarea name="coordination" rows="4" placeholder="Например: передам через координатора на ресепшене, готов(а) в любое время после 14:00"></textarea>
+                    <p class="field-hint">
+                        Укажите только необходимую информацию.<br>
+                        <strong>Не публикуйте:</strong> номер палаты, диагноз, ФИО, контактные телефоны, паспортные данные.<br>
+                        <strong>Можно указать:</strong> удобное время, способ связи через координатора, категорию вещей.
+                    </p>
+                </div>
+
+                <div class="form-field">
+                    <label>Дополнительные пожелания</label>
+                    <textarea name="wishes" rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Опубликовать заявку</button>
+                <div class="form-error" id="form-error"></div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container"><p>© 2025 Рядом.</p></div>
+    </footer>
+
+    <script type="module" src="/js/api.js"></script>
+    <script type="module" src="/js/app.js"></script>
+    <script type="module" src="/js/requests.js"></script>
+</body>
+</html>

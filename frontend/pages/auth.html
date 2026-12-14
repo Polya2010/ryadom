@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аккаунт участника — Рядом</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="/" class="logo">рядом</a>
+            <nav><a href="/" class="nav-link">← На главную</a></nav>
+        </div>
+    </header>
+
+    <main id="app">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h2>Аккаунт участника</h2>
+                <p class="auth-sub">Давайте познакомимся</p>
+                <p class="auth-desc">Выберите, как вы хотите участвовать в проекте.</p>
+
+                <!-- Бегунок Регистрация / Войти (исправлен: теперь переключает) -->
+                <div class="slider-tabs">
+                    <div class="slider-bg"></div>
+                    <button class="slider-tab active" data-view="register">Регистрация</button>
+                    <button class="slider-tab" data-view="login">Войти</button>
+                </div>
+
+                <!-- Форма регистрации -->
+                <form id="register-form" class="auth-form">
+                    <h3>Роль на платформе</h3>
+                    <div class="role-picker">
+                        <label class="role-option">
+                            <input type="radio" name="role" value="patient" checked>
+                            <span class="role-title">Мне нужна помощь</span>
+                            <span class="role-desc">Хочу оставить заявку на бытовую помощь или поддержку.</span>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role" value="volunteer">
+                            <span class="role-title">Хочу помогать</span>
+                            <span class="role-desc">Готов(а) брать заявки и помогать по возможности.</span>
+                        </label>
+                    </div>
+
+                    <!-- Динамический блок в зависимости от роли (исправление из Ивахненко.docx) -->
+                    <div id="role-extra" class="role-extra"></div>
+
+                    <div class="form-field">
+                        <label>Ваше имя *</label>
+                        <input type="text" name="name" required autocomplete="name">
+                    </div>
+                    <div class="form-field">
+                        <label>Электронная почта *</label>
+                        <input type="email" name="email" required autocomplete="email">
+                    </div>
+                    <div class="form-field">
+                        <label>Пароль *</label>
+                        <input type="password" name="password" required minlength="6" autocomplete="new-password">
+                    </div>
+                    <div class="form-field">
+                        <label>Повторите пароль *</label>
+                        <input type="password" name="password2" required minlength="6" autocomplete="new-password">
+                    </div>
+                    <label class="checkbox">
+                        <input type="checkbox" name="agree" required>
+                        Я согласен(на) с условиями использования и политикой обработки персональных данных.
+                    </label>
+                    <button type="submit" class="btn btn-primary btn-full">Создать аккаунт</button>
+                    <p class="auth-switch">Уже есть аккаунт? <a href="#" data-view="login">Войти</a></p>
+                    <div class="auth-error" id="register-error"></div>
+                </form>
+
+                <!-- Форма входа -->
+                <form id="login-form" class="auth-form hidden">
+                    <div class="form-field">
+                        <label>Электронная почта *</label>
+                        <input type="email" name="email" required autocomplete="email">
+                    </div>
+                    <div class="form-field">
+                        <label>Пароль *</label>
+                        <input type="password" name="password" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Войти</button>
+                    <p class="auth-switch">Нет аккаунта? <a href="#" data-view="register">Зарегистрироваться</a></p>
+                    <div class="auth-error" id="login-error"></div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="/js/api.js"></script>
+    <script type="module" src="/js/auth.js"></script>
+    <script type="module" src="/js/app.js"></script>
+</body>
+</html>

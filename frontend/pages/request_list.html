@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заявки — Рядом</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="/" class="logo">рядом</a>
+            <nav class="main-nav">
+                <a href="/dashboard">Кабинет</a>
+                <a href="/requests">Заявки</a>
+                <a href="/leaderboard">Рейтинг</a>
+            </nav>
+            <nav id="header-nav" class="user-nav"></nav>
+        </div>
+    </header>
+
+    <main id="app">
+        <div class="container">
+            <div class="page-header">
+                <h1>Заявки</h1>
+                <a href="/new" id="btn-new" class="btn btn-primary hidden">+ Новая заявка</a>
+            </div>
+
+            <!-- Фильтры (из Чичук.docx: тип + дата + район) -->
+            <div class="filters">
+                <select id="f-category">
+                    <option value="">Все категории</option>
+                    <option value="delivery">Передача вещей</option>
+                    <option value="parcel">Доставка посылки</option>
+                    <option value="walk">Прогулка</option>
+                    <option value="talk">Общение</option>
+                    <option value="other">Другое</option>
+                </select>
+                <select id="f-status">
+                    <option value="">Все статусы</option>
+                    <option value="new">Новые</option>
+                    <option value="in_progress">В работе</option>
+                    <option value="awaiting">Ожидает подтверждения</option>
+                    <option value="done">Выполнены</option>
+                </select>
+                <input type="date" id="f-date">
+            </div>
+
+            <div class="request-list" id="request-list">
+                <p class="empty">Загрузка...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно подтверждения -->
+    <div class="modal hidden" id="confirm-modal">
+        <div class="modal-content">
+            <h3>Подтвердите действие</h3>
+            <p id="confirm-text"></p>
+            <div class="modal-actions">
+                <button class="btn btn-primary" id="confirm-yes">Подтвердить</button>
+                <button class="btn btn-ghost" id="confirm-no">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container"><p>© 2025 Рядом.</p></div>
+    </footer>
+
+    <script type="module" src="/js/api.js"></script>
+    <script type="module" src="/js/app.js"></script>
+    <script type="module" src="/js/requests.js"></script>
+</body>
+</html>
