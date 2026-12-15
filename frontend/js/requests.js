@@ -1,4 +1,4 @@
-// requests.js — карточки заявок + модалки (просмотр, подтверждение, отказ, чат)
+// requests.js — карточки заявок + модалки (просмотр, подтверждение, отказ, чат, поддержка)
 import {
   Api, getUser, escapeHtml, formatDate, formatDateLong,
   STATUS_LABELS, CATEGORY_LABELS
@@ -138,12 +138,10 @@ function openConfirmRefuse(req) {
    Модалка «Личный чат по заявке»
    ============================================================ */
 async function openChat(req) {
-  const peerId = user?.id === req.author_id ? req.volunteer_id : req.author_id;
   const peerName = user?.id === req.author_id
     ? (req.volunteer?.name || 'Волонтёр')
     : (req.author?.name || 'Пациент');
   const peerRole = user?.id === req.author_id ? 'волонтёр' : 'пациент';
-
   const initial = (peerName || '?').trim().charAt(0).toUpperCase();
 
   const modal = makeModal('modal-chat', `
@@ -204,6 +202,71 @@ async function openChat(req) {
 }
 
 /* ============================================================
+   Модалка «Обратиться в поддержку»
+   ============================================================ */
+export function openSupportModal(requestId) {
+  let modal = document.getElementById('support-modal');
+  if (modal) modal.remove();
+
+  modal = document.createElement('div');
+  modal.id = 'support-modal';
+  modal.className = 'dm';
+  modal.innerHTML = `
+    <div class="dm__card" style="width:min(560px,100%)">
+      <button type="button" class="dm__close" aria-label="Закрыть">✕</button>
+      <p class="dm__eyebrow">Служба поддержки</p>
+      <h2 class="dm__title">Что-то пошло не так?</h2>
+      <p class="dm__sub">Опишите ситуацию — координатор свяжется с вами и поможет решить вопрос по заявке.</p>
+      <form class="dash-modal__form" id="support-form">
+        <input type="hidden" name="request_id">
+        <div>
+          <label class="dash-modal__label" for="s-subject">Тема *</label>
+          <input class="dash-modal__input" id="s-subject" name="subject" required>
+        </div>
+        <div>
+          <label class="dash-modal__label" for="s-text">Описание *</label>
+          <textarea class="dash-modal__input" id="s-text" name="text" required></textarea>
+        </div>
+        <button type="submit" class="dash-modal__submit">Отправить обращение</button>
+        <div class="dash-modal__error" id="support-error"></div>
+      </form>
+    </div>`;
+  document.body.appendChild(modal);
+
+  const close = () => {
+    modal.classList.remove('is-open');
+    if (!document.querySelector('.dm.is-open')) document.body.style.overflow = '';
+  };
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  modal.querySelector('.dm__close').addEventListener('click', close);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('is-open')) close(); });
+
+  const rid = modal.querySelector('[name="request_id"]');
+  if (rid) rid.value = requestId || '';
+
+  modal.querySelector('#support-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = modal.querySelector('#support-error');
+    err.textContent = '';
+    const fd = new FormData(e.target);
+    try {
+      await Api.support({
+        request_id: fd.get('request_id') ? Number(fd.get('request_id')) : null,
+        subject: fd.get('subject'),
+        text: fd.get('text'),
+      });
+      close();
+      alert('Обращение отправлено. Координатор свяжется с вами.');
+    } catch (ex) {
+      err.textContent = ex.message || 'Не удалось отправить обращение';
+    }
+  });
+
+  modal.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+}
+
+/* ============================================================
    Рендер карточек на /requests (если контейнер есть)
    ============================================================ */
 const listEl = document.getElementById('request-list');
@@ -213,6 +276,8 @@ function reloadAll() {
   document.dispatchEvent(new CustomEvent('requests:reload'));
 }
 
+let loadRequestsPage = null;
+
 if (listEl) {
   const fCategory = document.getElementById('f-category');
   const fStatus = document.getElementById('f-status');
@@ -221,7 +286,7 @@ if (listEl) {
 
   if (user && user.role === 'patient' && newBtn) newBtn.classList.remove('hidden');
 
-  async function loadRequestsPage() {
+  loadRequestsPage = async function () {
     listEl.innerHTML = `<p class="empty"><span class="loading"></span>Загрузка...</p>`;
     try {
       const items = await Api.listRequests({
@@ -235,7 +300,7 @@ if (listEl) {
     } catch {
       listEl.innerHTML = `<p class="empty">Не удалось загрузить заявки</p>`;
     }
-  }
+  };
 
   function renderCards(items) {
     if (!items.length) {
@@ -338,7 +403,7 @@ export function bindCards(root) {
         catch (e) { alert(e.message); }
         return;
       }
-      if (act === 'support') { document.dispatchEvent(new CustomEvent('open-support', { detail: { id } })); return; }
+      if (act === 'support') { openSupportModal(id); return; }
 
       if (act === 'take') {
         try { await Api.takeRequest(id); } catch (e) { alert(e.message); return; }
