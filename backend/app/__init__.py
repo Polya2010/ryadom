@@ -2,11 +2,12 @@ import os
 from flask import Flask, send_from_directory
 from flask_cors import CORS
 from flask_socketio import SocketIO
+from flask_jwt_extended import JWTManager 
 from .database import db, migrate
 from .routes import register_routes
 
-# Инициализация SocketIO глобально (для доступа из других модулей)
 socketio = SocketIO()
+jwt = JWTManager()
 
 
 def create_app():
@@ -37,6 +38,7 @@ def create_app():
     migrate.init_app(app, db)
     CORS(app, supports_credentials=True)
     socketio.init_app(app, cors_allowed_origins="*", async_mode='eventlet')
+    jwt.init_app(app)   
 
     # Регистрация API-маршрутов
     register_routes(app, socketio)
