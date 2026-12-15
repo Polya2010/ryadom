@@ -1,89 +1,86 @@
-import { api } from './api.js';
+// auth.js — слайдер, роль, отправка форм
+import { Api, setAuth } from './api.js';
 
-export function renderAuth(app) {
-    app.innerHTML = `
-        <div class="auth-container">
-            <div class="auth-card">
-                <div class="tabs">
-                    <button class="tab active" data-tab="login">Войти</button>
-                    <button class="tab" data-tab="register">Регистрация</button>
-                </div>
+const tabs = document.getElementById('slider-tabs');
+const registerForm = document.getElementById('register-form');
+const loginForm = document.getElementById('login-form');
+const roleExtra = document.getElementById('role-extra');
 
-                <form id="login-form" class="auth-form">
-                    <h2>Вход в аккаунт</h2>
-                    <input type="email" name="email" placeholder="Email" required>
-                    <input type="password" name="password" placeholder="Пароль" required>
-                    <button type="submit" class="btn btn-primary btn-full">Войти</button>
-                    <div class="auth-error" id="login-error"></div>
-                </form>
-
-                <form id="register-form" class="auth-form hidden">
-                    <h2>Создать аккаунт</h2>
-                    <input type="text" name="name" placeholder="Ваше имя" required>
-                    <input type="email" name="email" placeholder="Email" required>
-                    <input type="password" name="password" placeholder="Пароль" required minlength="6">
-                    <div class="role-picker">
-                        <label class="role-option">
-                            <input type="radio" name="role" value="patient" checked>
-                            <span>Мне нужна помощь</span>
-                        </label>
-                        <label class="role-option">
-                            <input type="radio" name="role" value="volunteer">
-                            <span>Хочу помогать</span>
-                        </label>
-                    </div>
-                    <label class="checkbox">
-                        <input type="checkbox" required>
-                        Согласен с условиями использования
-                    </label>
-                    <button type="submit" class="btn btn-primary btn-full">Создать аккаунт</button>
-                    <div class="auth-error" id="register-error"></div>
-                </form>
-            </div>
-        </div>`;
-
-    initAuth();
+/* ---------- Переключение вкладок ---------- */
+function setView(view) {
+  if (!tabs) return;
+  tabs.dataset.active = view;
+  tabs.querySelectorAll('.slider-tab').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
+  if (registerForm) registerForm.classList.toggle('hidden', view !== 'register');
+  if (loginForm) loginForm.classList.toggle('hidden', view !== 'login');
 }
+tabs?.querySelectorAll('.slider-tab').forEach((btn) => {
+  btn.addEventListener('click', () => setView(btn.dataset.view));
+});
+document.querySelectorAll('[data-view]').forEach((el) => {
+  if (el.tagName === 'A') el.addEventListener('click', (e) => { e.preventDefault(); setView(el.dataset.view); });
+});
 
-export function initAuth() {
-    document.querySelectorAll('.tab').forEach(tab => {
-        tab.onclick = () => {
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            tab.classList.add('active');
-            const target = tab.dataset.tab;
-            document.getElementById('login-form').classList.toggle('hidden', target !== 'login');
-            document.getElementById('register-form').classList.toggle('hidden', target !== 'register');
-        };
+/* ---------- Предвыбор роли из ?role=... ---------- */
+function preselectRole() {
+  const role = new URLSearchParams(location.search).get('role');
+  if (!role) return;
+  const input = document.querySelector(`input[name="role"][value="${role}"]`);
+  if (input) { input.checked = true; updateRoleExtra(); }
+}
+document.querySelectorAll('input[name="role"]').forEach((r) => r.addEventListener('change', updateRoleExtra));
+
+function updateRoleExtra() {
+  if (!roleExtra) return;
+  const role = document.querySelector('input[name="role"]:checked')?.value;
+  if (role === 'patient') {
+    roleExtra.innerHTML = `После регистрации вы сможете создать заявку: описать просьбу, выбрать категорию и удобную дату. Не указывайте диагнозы и номер палаты.`;
+  } else if (role === 'volunteer') {
+    roleExtra.innerHTML = `После регистрации волонтёр проходит проверку и инструктаж. Только после этого открывается доступ к заявкам пациентов.`;
+  } else {
+    roleExtra.innerHTML = '';
+  }
+}
+preselectRole();
+updateRoleExtra();
+
+/* ---------- Регистрация ---------- */
+registerForm?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById('register-error');
+  if (errEl) errEl.textContent = '';
+  const fd = new FormData(registerForm);
+  const password = fd.get('password');
+  const password2 = fd.get('password2');
+  if (password !== password2) {
+    if (errEl) errEl.textContent = 'Пароли не совпадают';
+    return;
+  }
+  try {
+    const data = await Api.register({
+      name: fd.get('name'),
+      email: fd.get('email'),
+      password,
+      role: fd.get('role')
     });
+    setAuth(data);
+    location.href = '/dashboard';
+  } catch (err) {
+    if (errEl) errEl.textContent = err.message || 'Не удалось зарегистрироваться';
+  }
+});
 
-    document.getElementById('login-form').onsubmit = async (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const res = await api.post('/auth/login', {
-            email: fd.get('email'), password: fd.get('password')
-        });
-        const data = await res.json();
-        if (!res.ok) {
-            document.getElementById('login-error').textContent = data.error;
-            return;
-        }
-        api.setTokens(data.access, data.refresh);
-        location.pathname = '/';
-    };
-
-    document.getElementById('register-form').onsubmit = async (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const res = await api.post('/auth/register', {
-            name: fd.get('name'), email: fd.get('email'),
-            password: fd.get('password'), role: fd.get('role')
-        });
-        const data = await res.json();
-        if (!res.ok) {
-            document.getElementById('register-error').textContent = data.error;
-            return;
-        }
-        api.setTokens(data.access, data.refresh);
-        location.pathname = '/';
-    };
-}
+/* ---------- Вход ---------- */
+loginForm?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById('login-error');
+  if (errEl) errEl.textContent = '';
+  const fd = new FormData(loginForm);
+  try {
+    const data = await Api.login({ email: fd.get('email'), password: fd.get('password') });
+    setAuth(data);
+    location.href = '/dashboard';
+  } catch (err) {
+    if (errEl) errEl.textContent = err.message || 'Неверный email или пароль';
+  }
+});

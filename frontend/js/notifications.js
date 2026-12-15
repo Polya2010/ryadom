@@ -1,29 +1,38 @@
-import { api } from './api.js';
+// notifications.js — блок уведомлений в сайдбаре
+import { Api, escapeHtml, formatDate } from './api.js';
 
-export function initNotifications() {
-    loadNotifications();
-    setInterval(loadNotifications, 30000);
-}
+document.addEventListener('DOMContentLoaded', async () => {
+  const listEl = document.getElementById('notifications-list');
+  const countEl = document.getElementById('notif-count');
+  const markRead = document.getElementById('mark-read');
+  if (!listEl) return;
 
-async function loadNotifications() {
-    const res = await api.get('/notifications');
-    if (!res.ok) return;
-    const list = await res.json();
-    const unread = list.filter(n => !n.is_read).length;
-
-    let badge = document.getElementById('notif-badge');
-    if (!badge) {
-        const header = document.querySelector('.header nav');
-        if (!header) return;
-        badge = document.createElement('span');
-        badge.id = 'notif-badge';
-        badge.className = 'notif-badge';
-        header.prepend(badge);
-        badge.onclick = async () => {
-            await api.post('/notifications/read-all');
-            loadNotifications();
-        };
+  async function load() {
+    try {
+      const items = await Api.notifications();
+      render(items);
+    } catch {
+      listEl.innerHTML = '<p class="empty">Не удалось загрузить уведомления</p>';
     }
-    badge.textContent = unread || '';
-    badge.style.display = unread ? 'inline-block' : 'none';
-}
+  }
+
+  function render(items) {
+    const unread = items.filter((n) => !n.is_read).length;
+    if (countEl) countEl.textContent = String(unread);
+    if (!items.length) {
+      listEl.innerHTML = '<p class="empty">Пока нет уведомлений</p>';
+      return;
+    }
+    listEl.innerHTML = items.map((n) => `
+      <div class="dash-notif ${n.is_read ? '' : 'is-unread'}">
+        <p class="dash-notif__title">${escapeHtml(n.title || '')}</p>
+        <p class="dash-notif__text">${escapeHtml(n.text || '')}</p>
+        <p class="dash-notif__date">${formatDate(n.created_at)}</p>
+      </div>`).join('');
+  }
+
+  if (markRead) markRead.addEventListener('click', async () => {
+    try { await Api.readAllNotifications(); await load(); } catch {}
+  });
+  await load();
+});

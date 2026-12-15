@@ -5,71 +5,108 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Рядом — Платформа адресной помощи</title>
     <link rel="icon" href="data:,">
+    <script>
+    (function(){
+        var t = localStorage.getItem('ryadom_theme');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.dataset.theme = 'dark';
+        }
+    })();
+    </script>
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/layout.css">
     <link rel="stylesheet" href="/css/components.css">
     <link rel="stylesheet" href="/css/pages.css">
 </head>
 <body>
-    <header class="header">
+    <header class="header" id="site-header">
         <div class="container header-inner">
             <a href="/" class="logo">рядом</a>
-            <nav class="main-nav">
-                <a href="#how-it-works">Как это работает</a>
-                <a href="#safety">Безопасность</a>
-                <a href="#partners">Партнёрам</a>
-                <a href="#leaderboard">Рейтинг</a>
-                <a href="#guide">Инструкция</a>
-                <a href="#sustainability">О проекте</a>
-                <a href="#faq">Вопросы и ответы</a>
+            <nav class="main-nav" aria-label="Основная навигация">
+                <a class="nav-link" href="#how-it-works">Как это работает</a>
+                <a class="nav-link" href="#safety">Безопасность</a>
+                <a class="nav-link" href="#partners">Партнёрам</a>
+                <a class="nav-link" href="#leaderboard">Рейтинг</a>
+                <a class="nav-link" href="#guide">Инструкция</a>
+                <a class="nav-link" href="#sustainability">О проекте</a>
+                <a class="nav-link" href="#faq">Вопросы и ответы</a>
             </nav>
             <nav id="header-nav" class="user-nav"></nav>
+            <div class="header-tools">
+                <button type="button" class="icon-btn" id="bell-btn" aria-label="Уведомления">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
+                    <span class="badge-dot" id="bell-badge">0</span>
+                </button>
+                <button type="button" class="icon-btn" id="theme-btn" aria-label="Переключить тему">☾</button>
+                <button type="button" class="icon-btn burger" id="burger-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Открыть меню"><span></span></button>
+            </div>
         </div>
+
+        <div class="notif-panel" id="notif-panel" role="region" aria-label="Уведомления">
+            <div class="notif-panel-head">
+                <p class="notif-panel-title">Уведомления</p>
+                <button type="button" class="notif-panel-link" id="notif-readall">Отметить все прочитанными</button>
+            </div>
+            <ul class="notif-list" id="notif-list"></ul>
+        </div>
+
+        <nav class="drawer" id="mobile-drawer" aria-label="Мобильное меню" aria-hidden="true">
+            <a class="drawer-link" href="#how-it-works">Как это работает</a>
+            <a class="drawer-link" href="#safety">Безопасность</a>
+            <a class="drawer-link" href="#partners">Партнёрам</a>
+            <a class="drawer-link" href="#leaderboard">Рейтинг</a>
+            <a class="drawer-link" href="#guide">Инструкция</a>
+            <a class="drawer-link" href="#sustainability">О проекте</a>
+            <a class="drawer-link" href="#faq">Вопросы и ответы</a>
+            <div class="drawer-actions" id="drawer-actions"></div>
+            <p class="drawer-note">Платформа адресной помощи. Не является службой экстренной или медицинской помощи.</p>
+        </nav>
     </header>
 
     <main id="app">
         <!-- HERO -->
         <section class="hero">
             <div class="container">
-                <h1>Платформа адресной помощи пациентам военного госпиталя</h1>
-                <p class="hero-sub">Рядом с теми, кто защищает нас</p>
-                <p class="hero-desc">Мы соединяем пациентов военного госпиталя и проверенных волонтёров. Без лишних слов — по понятным правилам и с уважением к человеку.</p>
-                <div class="hero-check">
-                    <h3>Мы это проверили</h3>
-                    <ul>
-                        <li>Мы сами съездили в госпиталь, провели опрос среди пациентов и выяснили, какая именно помощь нужна.</li>
-                        <li>Формат передачи вещей и прогулок согласован с администрацией госпиталя.</li>
-                        <li>Волонтёры проходят проверку и инструктаж перед первой заявкой.</li>
-                    </ul>
-                </div>
-                <div class="hero-actions">
-                    <a href="/auth?role=patient" class="btn btn-primary">Мне нужна помощь</a>
-                    <a href="/auth?role=volunteer" class="btn btn-ghost">Хочу помогать</a>
-                </div>
-                <p class="hero-note">Бережно к человеку. Внимательно к деталям. С соблюдением правил госпиталя.</p>
-            </div>
-        </section>
+                <div class="hero-content">
+                    <p class="eyebrow">Платформа адресной помощи пациентам военного госпиталя</p>
+                    <h1>Рядом с теми,<br>кто <em>защищает нас</em></h1>
+                    <p class="hero-desc">Мы соединяем пациентов военного госпиталя и проверенных волонтёров. Без лишних слов — по понятным правилам и с уважением к человеку.</p>
 
-        <!-- ПРИМЕР ЗАЯВКИ -->
-        <section class="section">
-            <div class="container">
-                <div class="example-card">
-                    <h3>Пример заявки</h3>
-                    <h4>Передача вещей из пункта выдачи</h4>
-                    <p>«Нужно забрать посылку и согласовать передачу, если это разрешено правилами госпиталя».</p>
-                    <span class="status status-new">Статус: новая — видна волонтёрам</span>
-                </div>
-            </div>
-        </section>
+                    <div class="hero-check">
+                        <h3>Мы это проверили</h3>
+                        <ul>
+                            <li>Мы сами съездили в госпиталь, провели опрос среди пациентов и выяснили, какая именно помощь нужна.</li>
+                            <li>Формат передачи вещей и прогулок <b>согласован с администрацией госпиталя</b>.</li>
+                            <li>Волонтёры проходят проверку и инструктаж перед первой заявкой.</li>
+                        </ul>
+                    </div>
 
-        <!-- ПОЧЕМУ ВАЖНО -->
-        <section class="section bg-light">
-            <div class="container">
-                <h2>Почему это важно прямо сейчас</h2>
-                <div class="why-grid">
-                    <p>В госпитале проходят лечение пациенты, которым нужна адресная бытовая и социальная поддержка.</p>
-                    <p>На территорию нельзя попасть просто так: действует пропускной режим, а курьеров и посторонних не пускают.</p>
-                    <p>Родные часто далеко, а человеку нужны тёплые вещи, зарядка, книга или просто разговор.</p>
+                    <div class="hero-actions">
+                        <button type="button" class="btn btn-lg" data-auth-open="register" data-role="patient">Мне нужна помощь</button>
+                        <button type="button" class="btn btn-lg btn-ghost" data-auth-open="register" data-role="volunteer">Хочу помогать</button>
+                    </div>
+
+                    <p class="hero-note">Бережно к человеку. Внимательно к деталям. С соблюдением правил госпиталя.</p>
+                </div>
+
+                <div class="hero-media">
+                    <div class="hero-frame">
+                        <img src="/assets/images/care-support.jpg" alt="Иллюстрация: забота и поддержка" width="900" height="1012" fetchpriority="high">
+                        <div class="hero-card">
+                            <p class="hero-card-label">Пример заявки</p>
+                            <p class="hero-card-title">Передача вещей из пункта выдачи</p>
+                            <p class="hero-card-text">«Нужно забрать посылку и согласовать передачу, если это разрешено правилами госпиталя».</p>
+                            <p class="hero-card-meta"><span aria-hidden="true"></span> Статус: новая — видна волонтёрам</p>
+                        </div>
+                    </div>
+                    <div class="hero-problem">
+                        <p class="hero-problem-title">Почему это важно прямо сейчас</p>
+                        <ul>
+                            <li>В госпитале проходят лечение пациенты, которым нужна адресная бытовая и социальная поддержка.</li>
+                            <li>На территорию <b>нельзя попасть просто так</b>: действует пропускной режим, а курьеров и посторонних не пускают.</li>
+                            <li>Родные часто далеко, а человеку нужны <b>тёплые вещи, зарядка, книга или просто разговор</b>.</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
@@ -77,26 +114,26 @@
         <!-- ИНСТРУКЦИЯ -->
         <section id="guide" class="section">
             <div class="container">
-                <h2>Как пользоваться платформой</h2>
-                <p class="section-sub">Четыре шага — и помощь ближе</p>
+                <p class="eyebrow">Как пользоваться платформой</p>
+                <h2 class="page-title">Четыре шага — и помощь ближе</h2>
                 <p class="section-desc">Короткая инструкция для пациентов и волонтёров. Регистрация занимает пару минут.</p>
                 <div class="guide-grid">
                     <div class="guide-col">
                         <h3>Если нужна помощь</h3>
                         <ol>
-                            <li>Зарегистрируйтесь и выберите роль «Мне нужна помощь».</li>
-                            <li>Создайте заявку в личном кабинете: коротко опишите просьбу, выберите категорию и желаемую дату. Не указывайте диагнозы, номер палаты и документы.</li>
-                            <li>Дождитесь волонтёра — вы увидите, кто откликнулся, и сможете согласовать детали передачи в личном чате.</li>
-                            <li>Подтвердите передачу и после выполнения оцените волонтёра — это помогает другим.</li>
+                            <li><b>Зарегистрируйтесь</b> и выберите роль «Мне нужна помощь».</li>
+                            <li><b>Создайте заявку</b> в личном кабинете: коротко опишите просьбу, выберите категорию и желаемую дату. Не указывайте диагнозы, номер палаты и документы.</li>
+                            <li><b>Дождитесь волонтёра</b> — вы увидите, кто откликнулся, и сможете согласовать детали передачи в личном чате.</li>
+                            <li><b>Подтвердите передачу</b> и после выполнения <b>оцените волонтёра</b> — это помогает другим.</li>
                         </ol>
                     </div>
                     <div class="guide-col">
                         <h3>Если хотите помогать</h3>
                         <ol>
-                            <li>Зарегистрируйтесь с ролью «Хочу помогать» и пройдите проверку, если она предусмотрена для вашего формата участия.</li>
-                            <li>Выберите заявку из списка доступных: фильтры по категории и дате помогут найти подходящую.</li>
-                            <li>Возьмите в работу и согласуйте детали с пациентом в личном чате. Если нужна пауза — запросите согласование.</li>
-                            <li>Отметьте выполнение — заявка закроется, а вы получите XP и ачивки в рейтинге.</li>
+                            <li><b>Зарегистрируйтесь</b> с ролью «Хочу помогать» и пройдите проверку, если она предусмотрена для вашего формата участия.</li>
+                            <li><b>Выберите заявку</b> из списка доступных: фильтры по категории и дате помогут найти подходящую.</li>
+                            <li><b>Возьмите в работу</b> и согласуйте детали с пациентом в личном чате. Если нужна пауза — запросите согласование.</li>
+                            <li><b>Отметьте выполнение</b> — заявка закроется, а вы получите XP и ачивки в рейтинге.</li>
                         </ol>
                     </div>
                 </div>
@@ -107,99 +144,132 @@
         <!-- КАК ЭТО РАБОТАЕТ -->
         <section id="how-it-works" class="section">
             <div class="container">
-                <h2>Понятная помощь</h2>
-                <p class="section-sub">Иногда достаточно быть рядом</p>
+                <p class="eyebrow">Понятная помощь</p>
+                <h2 class="page-title">Иногда достаточно быть рядом</h2>
                 <p class="section-desc">У каждого человека своя ситуация. Мы помогаем превратить просьбу в понятные шаги — с учётом правил госпиталя.</p>
+
                 <div class="steps-grid">
                     <div class="step-card">
-                        <span class="step-num">01</span>
+                        <div class="step-figure">
+                            <img src="/assets/images/2-paint.jpg" alt="Волонтёры" loading="lazy">
+                            <span class="step-num">01</span>
+                        </div>
+                        <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"></path><path d="M9.5 11.2l1.9 1.9 3.4-3.6"></path></svg>
                         <h3>Проверенные волонтёры</h3>
                         <p>Участники проходят проверку и инструктаж, знакомятся с правилами взаимодействия с пациентами. Доступ к помощи организуется с учётом требований госпиталя — курьеров и посторонних на территорию не пускают.</p>
-                        <img src="https://static.tildacdn.pub/tild3536-3237-4366-b035-393166643835/photo-1760565030346-.jpg" alt="Волонтёры" class="step-img">
                     </div>
                     <div class="step-card">
-                        <span class="step-num">02</span>
+                        <div class="step-figure">
+                            <img src="https://static.tildacdn.pub/tild3536-3237-4366-b035-393166643835/photo-1760565030346-.jpg" alt="Посылка" loading="lazy">
+                            <span class="step-num">02</span>
+                        </div>
+                        <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5L12 4.5l8.5 4v7L12 19.5l-8.5-4z"></path><path d="M3.5 8.5L12 12.6l8.5-4.1"></path><path d="M12 12.6v6.9"></path><path d="M7.8 6.5l8.4 4.1"></path></svg>
                         <h3>Вещи — ближе к человеку</h3>
                         <p>Помогаем согласовать передачу необходимых вещей и доставку посылок из пунктов выдачи до пациента, если это разрешено правилами госпиталя.</p>
                     </div>
                     <div class="step-card">
-                        <span class="step-num">03</span>
+                        <div class="step-figure">
+                            <img src="/assets/images/paint-4.jpg" alt="Поддержка" loading="lazy">
+                            <span class="step-num">03</span>
+                        </div>
+                        <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.6" cy="8" r="2.6"></circle><circle cx="16" cy="9.4" r="2.1"></circle><path d="M4.4 19.2c0-2.9 1.9-5 4.2-5s4.2 2.1 4.2 5"></path><path d="M13.6 19.2c0-2.4 1.1-4.1 2.8-4.1 1.5 0 2.6 1.2 2.9 3"></path></svg>
                         <h3>Общение и поддержка</h3>
                         <p>Иногда важнее всего разговор, короткая прогулка по согласованию с медицинским персоналом или ощущение, что о тебе помнят.</p>
                     </div>
                 </div>
-                <a href="#guide" class="btn btn-ghost">Узнать, как всё устроено</a>
+                <a href="#safety" class="btn btn-ghost">Узнать, как всё устроено</a>
             </div>
         </section>
 
         <!-- БЕЗОПАСНОСТЬ -->
-        <section id="safety" class="section bg-accent">
+        <section id="safety" class="section">
             <div class="container">
-                <h2>Бережно и ответственно</h2>
-                <p class="section-sub">Помощь начинается с доверия</p>
-                <p class="section-desc">В госпитале особенно важны уважение к человеку и правила учреждения. Каждый формат помощи согласован с администрацией и понятен всем участникам.</p>
-                
-                <div class="safety-extra">
-                    <h3>Стажировки для будущих медиков</h3>
-                    <p>В планах — привлекать учащихся медицинских классов и студентов: стажировки, наставничество и постепенное включение в помощь под контролем координатора. Это готовит смену внимательных и подготовленных волонтёров.</p>
+                <div class="safety-media">
+                    <div class="safety-figure">
+                        <img src="/assets/images/paint-3.jpg" alt="Безопасность и доверие" loading="lazy">
+                    </div>
                 </div>
+                <div class="safety-content">
+                    <p class="eyebrow">Бережно и ответственно</p>
+                    <h2>Помощь начинается с доверия</h2>
+                    <p>В госпитале особенно важны уважение к человеку и правила учреждения. Каждый формат помощи согласован с администрацией и понятен всем участникам.</p>
 
-                <div class="safety-grid">
-                    <div class="safety-item">
-                        <span class="safety-num">01</span>
-                        <h3>Правила госпиталя — прежде всего</h3>
-                        <p>Передача вещей и прогулки организуются только в разрешённом формате. Курьеров и посторонних на территорию не пускают — помощь координируется через волонтёров.</p>
+                    <div class="safety-extra">
+                        <h3>Стажировки для будущих медиков</h3>
+                        <p>В планах — привлекать учащихся медицинских классов и студентов: стажировки, наставничество и постепенное включение в помощь под контролем координатора. Это готовит смену внимательных и подготовленных волонтёров.</p>
                     </div>
-                    <div class="safety-item">
-                        <span class="safety-num">02</span>
-                        <h3>Понятный порядок участия</h3>
-                        <p>Волонтёр проходит проверку и инструктаж. Только после этого открывается доступ к заявкам пациентов.</p>
+
+                    <div class="safety-grid">
+                        <div class="safety-item">
+                            <span class="safety-num">01</span>
+                            <div>
+                                <h3>Правила госпиталя — прежде всего</h3>
+                                <p>Передача вещей и прогулки организуются только в разрешённом формате. Курьеров и посторонних на территорию не пускают — помощь координируется через волонтёров.</p>
+                            </div>
+                        </div>
+                        <div class="safety-item">
+                            <span class="safety-num">02</span>
+                            <div>
+                                <h3>Понятный порядок участия</h3>
+                                <p>Волонтёр проходит проверку и инструктаж. Только после этого открывается доступ к заявкам пациентов.</p>
+                            </div>
+                        </div>
+                        <div class="safety-item">
+                            <span class="safety-num">03</span>
+                            <div>
+                                <h3>Личное остаётся личным</h3>
+                                <p>Мы не собираем и не публикуем медицинские сведения. Доступ к данным ограничен участниками конкретной заявки.</p>
+                            </div>
+                        </div>
+                        <div class="safety-item">
+                            <span class="safety-num">04</span>
+                            <div>
+                                <h3>С уважением к границам</h3>
+                                <p>Любая помощь строится на согласии человека. Волонтёры не выполняют медицинские процедуры и не заменяют персонал.</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="safety-item">
-                        <span class="safety-num">03</span>
-                        <h3>Личное остаётся личным</h3>
-                        <p>Мы не собираем и не публикуем медицинские сведения. Доступ к данным ограничен участниками конкретной заявки.</p>
-                    </div>
-                    <div class="safety-item">
-                        <span class="safety-num">04</span>
-                        <h3>С уважением к границам</h3>
-                        <p>Любая помощь строится на согласии человека. Волонтёры не выполняют медицинские процедуры и не заменяют персонал.</p>
-                    </div>
+                    <a href="/faq" class="btn btn-outline">Ознакомиться с правилами безопасности</a>
                 </div>
-                <a href="/faq" class="btn btn-primary">Ознакомиться с правилами безопасности</a>
             </div>
         </section>
 
         <!-- РЕЙТИНГ -->
         <section id="leaderboard" class="section">
             <div class="container">
-                <h2>Соревнование волонтёров</h2>
-                <p class="section-sub">Рейтинг помощи</p>
-                <p>Чем больше помощи вы оказываете, тем выше поднимаетесь в рейтинге. Получайте ачивки и соревнуйтесь с другими волонтёрами.</p>
+                <p class="eyebrow">Соревнование волонтёров</p>
+                <h2 class="page-title">Рейтинг помощи</h2>
+                <p class="section-desc">Чем больше помощи вы оказываете, тем выше поднимаетесь в рейтинге. Получайте ачивки и соревнуйтесь с другими волонтёрами.</p>
                 <div class="rating-preview">
-                    <div class="rating-card"><h3>Ваш прогресс</h3><p>Уровни: Новичок → Активный → Опытный → Эксперт → Легенда</p></div>
-                    <div class="rating-card"><h3>Ваши ачивки</h3><p>Первый шаг · Помощник · Опытный · Легенда</p></div>
+                    <div class="rating-card">
+                        <h3>Ваш прогресс</h3>
+                        <p>Уровни: Новичок → Активный → Опытный → Эксперт → Легенда</p>
+                    </div>
+                    <div class="rating-card">
+                        <h3>Ваши ачивки</h3>
+                        <p>Первый шаг · Помощник · Опытный · Легенда</p>
+                    </div>
                 </div>
                 <a href="/leaderboard" class="btn btn-primary">Открыть рейтинг</a>
             </div>
         </section>
 
         <!-- ПАРТНЁРАМ -->
-        <section id="partners" class="section bg-light">
+        <section id="partners" class="section">
             <div class="container">
-                <h2>Помощь становится возможной вместе</h2>
-                <p class="section-sub">Рядом — это общее дело</p>
-                <p>Устойчивую систему адресной помощи создают люди и организации, готовые участвовать по-разному.</p>
+                <p class="eyebrow">Помощь становится возможной вместе</p>
+                <h2 class="page-title">Рядом — это общее дело</h2>
+                <p class="section-desc">Устойчивую систему адресной помощи создают люди и организации, готовые участвовать по-разному.</p>
                 <div class="partners-grid">
                     <div class="partner-card">
                         <h3>Государству и фондам</h3>
                         <p>Сотрудничество в организации адресной помощи, развитии волонтёрских программ и создании понятных процессов взаимодействия с учреждениями.</p>
-                        <a href="/partners?direction=state" class="btn btn-ghost">Обсудить сотрудничество</a>
+                        <a href="/partners?direction=state" class="btn">Обсудить сотрудничество</a>
                     </div>
                     <div class="partner-card">
                         <h3>Бизнесу и рекламодателям</h3>
                         <p>Помощь ресурсами, информационная поддержка, корпоративное волонтёрство и участие в социально значимых инициативах.</p>
-                        <a href="/partners?direction=business" class="btn btn-ghost">Стать партнёром</a>
+                        <a href="/partners?direction=business" class="btn">Стать партнёром</a>
                     </div>
                     <div class="partner-card">
                         <h3>Частным благотворителям</h3>
@@ -213,9 +283,9 @@
         <!-- О ПРОЕКТЕ -->
         <section id="sustainability" class="section">
             <div class="container">
-                <h2>Как работает проект</h2>
-                <p class="section-sub">Помощь бесплатна для пациентов · Проект живёт за счёт партнёров</p>
-                <p>«Рядом» не берёт деньги с пациентов и волонтёров. Устойчивость обеспечивают гранты, целевое финансирование, реклама и поддержка бизнеса.</p>
+                <p class="eyebrow">Как работает проект</p>
+                <h2 class="page-title">Помощь бесплатна для пациентов<br>Проект живёт за счёт партнёров</h2>
+                <p class="section-desc">«Рядом» не берёт деньги с пациентов и волонтёров. Устойчивость обеспечивают гранты, целевое финансирование, реклама и поддержка бизнеса.</p>
                 <div class="sustain-grid">
                     <div class="sustain-card">
                         <h3>Пациентам</h3>
@@ -236,7 +306,6 @@
                         <ul><li>Брендирование платформы</li><li>Отчёты о помощи</li><li>Публичное упоминание</li></ul>
                     </div>
                 </div>
-
                 <div class="sustain-details">
                     <div class="sustain-detail-card">
                         <h3>Сотрудничество с государством</h3>
@@ -258,12 +327,11 @@
         </section>
 
         <!-- FAQ -->
-        <section id="faq" class="section bg-light">
+        <section id="faq" class="section">
             <div class="container narrow">
-                <h2>Отвечаем честно</h2>
-                <p class="section-sub">Частые вопросы</p>
-                <p>Собрали главное, чтобы вам было проще сделать первый шаг.</p>
-
+                <p class="eyebrow">Отвечаем честно</p>
+                <h2 class="page-title">Частые вопросы</h2>
+                <p class="section-desc">Собрали главное, чтобы вам было проще сделать первый шаг.</p>
                 <div class="faq-list">
                     <details class="faq-item"><summary>Кто может обратиться за помощью?</summary><p>Пациент, которому требуется бытовая помощь или поддержка, может оставить заявку через личный кабинет. Перед организацией помощи необходимо убедиться, что выбранный формат допустим в госпитале.</p></details>
                     <details class="faq-item"><summary>Как стать волонтёром?</summary><p>Зарегистрируйтесь, выберите роль волонтёра, ознакомьтесь с правилами проекта и пройдите предусмотренную проверку. После этого вам будут доступны подходящие заявки.</p></details>
@@ -275,8 +343,6 @@
                     <details class="faq-item"><summary>На чём зарабатывает платформа?</summary><p>Пациенты и волонтёры не платят за использование платформы. Устойчивость проекта строится на грантах, партнёрских программах и размещении рекламы. Мы не продаём персональные данные.</p></details>
                     <details class="faq-item"><summary>Как пациент и волонтёр общаются между собой?</summary><p>После того как волонтёр взял заявку в работу, у обоих участников появляется личный чат по этой заявке. Чат видят только пациент, волонтёр и координатор проекта. В чате нельзя отправлять диагнозы, медицинские документы и номер палаты.</p></details>
                 </div>
-
-                <a href="/" class="btn btn-ghost">Вернуться на сайт</a>
             </div>
         </section>
     </main>

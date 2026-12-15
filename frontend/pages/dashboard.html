@@ -5,69 +5,166 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Личный кабинет — Рядом</title>
     <link rel="icon" href="data:,">
+    <script>
+    (function(){
+        var t = localStorage.getItem('ryadom_theme');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.dataset.theme = 'dark';
+        }
+    })();
+    </script>
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/layout.css">
     <link rel="stylesheet" href="/css/components.css">
     <link rel="stylesheet" href="/css/pages.css">
 </head>
 <body>
-    <header class="header">
+    <header class="header" id="site-header">
         <div class="container header-inner">
             <a href="/" class="logo">рядом</a>
-            <nav class="main-nav">
-                <a href="/dashboard">Кабинет</a>
-                <a href="/requests">Заявки</a>
-                <a href="/leaderboard">Рейтинг</a>
+            <nav class="main-nav" aria-label="Основная навигация">
+                <a class="nav-link" href="/#how-it-works">Как это работает</a>
+                <a class="nav-link" href="/#safety">Безопасность</a>
+                <a class="nav-link" href="/#partners">Партнёрам</a>
+                <a class="nav-link" href="/leaderboard">Рейтинг</a>
+                <a class="nav-link" href="/#guide">Инструкция</a>
+                <a class="nav-link" href="/#sustainability">О проекте</a>
+                <a class="nav-link" href="/faq">Вопросы и ответы</a>
             </nav>
             <nav id="header-nav" class="user-nav"></nav>
+            <div class="header-tools">
+                <button type="button" class="icon-btn" id="bell-btn" aria-label="Уведомления">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
+                    <span class="badge-dot" id="bell-badge">0</span>
+                </button>
+                <button type="button" class="icon-btn" id="theme-btn" aria-label="Переключить тему">☾</button>
+                <button type="button" class="icon-btn burger" id="burger-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Открыть меню"><span></span></button>
+            </div>
         </div>
+
+        <div class="notif-panel" id="notif-panel" role="region" aria-label="Уведомления">
+            <div class="notif-panel-head">
+                <p class="notif-panel-title">Уведомления</p>
+                <button type="button" class="notif-panel-link" id="notif-readall">Отметить все прочитанными</button>
+            </div>
+            <ul class="notif-list" id="notif-list"></ul>
+        </div>
+
+        <nav class="drawer" id="mobile-drawer" aria-label="Мобильное меню" aria-hidden="true">
+            <a class="drawer-link" href="/">Главная</a>
+            <a class="drawer-link" href="/requests">Заявки</a>
+            <a class="drawer-link" href="/leaderboard">Рейтинг</a>
+            <a class="drawer-link" href="/faq">Вопросы и ответы</a>
+            <div class="drawer-actions" id="drawer-actions"></div>
+            <p class="drawer-note">Платформа адресной помощи. Не является службой экстренной или медицинской помощи.</p>
+        </nav>
     </header>
 
-    <main id="app">
-        <div class="container">
-            <section class="welcome">
+    <main id="app" class="dash">
+        <div class="container dash__wrap">
+            <div class="dash__toolbar">
+                <a href="/" class="dash__back">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 18l-6-6 6-6"></path></svg>
+                    Вернуться на сайт
+                </a>
+            </div>
+
+            <div class="dash__head">
+                <p class="eyebrow">Личный кабинет</p>
                 <h1 id="welcome-msg">Здравствуйте, гость</h1>
                 <p id="welcome-sub">Расскажите, какая помощь вам сейчас нужна.</p>
-                <div class="welcome-actions">
-                    <a href="/new" id="btn-new-request" class="btn btn-primary">+ Создать заявку</a>
-                    <a href="/requests" id="btn-my-requests" class="btn btn-ghost">Статус моих заявок</a>
+                <div class="dash__head-actions">
+                    <button type="button" id="btn-new-request" class="btn btn-primary" style="display:none">Создать заявку</button>
                 </div>
-            </section>
+            </div>
 
-            <section class="stats">
-                <div class="stat-card"><div class="stat-value" id="user-xp">0</div><div class="stat-label">Очки опыта</div></div>
-                <div class="stat-card"><div class="stat-value" id="user-level">Новичок</div><div class="stat-label">Уровень</div></div>
-                <div class="stat-card"><div class="stat-value" id="active-count">0</div><div class="stat-label">Активных заявок</div></div>
-                <div class="stat-card"><div class="stat-value" id="done-count">0</div><div class="stat-label">Выполнено</div></div>
-            </section>
+            <div class="dash__grid">
+                <div class="dash__main">
+                    <section class="dash-section" id="section-available">
+                        <div class="dash-section__head">
+                            <h2>Доступные заявки</h2>
+                            <span class="dash-section__count" id="available-count">Найдено: 0</span>
+                        </div>
 
-            <section class="dashboard-grid">
-                <div class="panel">
-                    <div class="panel-header">
-                        <h2>Мои заявки</h2>
-                        <a href="/requests" class="link">Все →</a>
+                        <div class="dash-filters">
+                            <label class="dash-filter">
+                                <span>Категория</span>
+                                <select id="f-category">
+                                    <option value="">Все категории</option>
+                                    <option value="delivery">Передача вещей</option>
+                                    <option value="parcel">Доставка посылки</option>
+                                    <option value="walk">Прогулка</option>
+                                    <option value="talk">Общение и поддержка</option>
+                                    <option value="other">Другое</option>
+                                </select>
+                            </label>
+                            <label class="dash-filter">
+                                <span>Желаемая дата не раньше</span>
+                                <input type="date" id="f-date">
+                            </label>
+                            <label class="dash-filter">
+                                <span>Статус моих заявок</span>
+                                <select id="f-my-status">
+                                    <option value="">Любой статус</option>
+                                    <option value="new">Новые</option>
+                                    <option value="in_progress">В работе</option>
+                                    <option value="awaiting">Ожидает подтверждения</option>
+                                    <option value="done">Выполнены</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div class="dash-cards" id="available-list">
+                            <p class="empty">Загрузка...</p>
+                        </div>
+                    </section>
+
+                    <section class="dash-section" id="section-my">
+                        <div class="dash-section__head">
+                            <h2 id="my-title">Активные заявки</h2>
+                            <span class="dash-section__count" id="my-count">0</span>
+                        </div>
+                        <div class="dash-cards" id="my-list">
+                            <p class="empty">Загрузка...</p>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="dash__side">
+                    <div class="dash-panel">
+                        <h3 class="dash-panel__title">Ваш рейтинг</h3>
+                        <div class="dash-rating">
+                            <div class="dash-rating__stars" id="rating-stars">☆☆☆☆☆</div>
+                            <div class="dash-rating__num" id="rating-num">0.0</div>
+                            <div class="dash-rating__count" id="rating-count">(0)</div>
+                        </div>
+                        <div class="dash-progress">
+                            <div class="dash-progress__label" id="level-label">Новичок · 0 XP</div>
+                            <div class="dash-progress__bar"><div class="dash-progress__fill" id="level-fill" style="width:0%"></div></div>
+                            <div class="dash-progress__next" id="level-next">До «Активный»: 100 XP</div>
+                        </div>
                     </div>
-                    <div id="my-active-requests" class="empty">Загрузка...</div>
-                </div>
 
-                <!-- Уведомления: только для пациента (исправление из Ивахненко.docx) -->
-                <div class="panel" id="notifications-panel">
-                    <div class="panel-header">
-                        <h2>Уведомления <span id="notif-count" class="badge">0</span></h2>
-                        <button class="link" id="mark-read">Отметить все прочитанными</button>
+                    <div class="dash-panel">
+                        <h3 class="dash-panel__title">Ачивки <span id="ach-count">(0/9)</span></h3>
+                        <div class="dash-achievements" id="achievements-list">
+                            <p class="empty">Загрузка...</p>
+                        </div>
                     </div>
-                    <div id="notifications-list" class="empty">Загрузка...</div>
-                </div>
-            </section>
+
+                    <div class="dash-panel">
+                        <div class="dash-panel__head">
+                            <h3 class="dash-panel__title">Уведомления <span id="notif-count">0</span></h3>
+                            <button type="button" class="link" id="mark-read">Отметить все</button>
+                        </div>
+                        <div class="dash-notifs" id="notifications-list">
+                            <p class="empty">Загрузка...</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
         </div>
     </main>
-
-    <footer class="footer">
-        <div class="container">
-            <p>«Рядом» — платформа адресной помощи. Не является службой экстренной или медицинской помощи.</p>
-            <p>© 2025 Рядом. Все права защищены.</p>
-        </div>
-    </footer>
 
     <script type="module" src="/js/api.js"></script>
     <script type="module" src="/js/app.js"></script>

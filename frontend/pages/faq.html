@@ -5,28 +5,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Вопросы и ответы — Рядом</title>
     <link rel="icon" href="data:,">
+    <script>
+    (function(){
+        var t = localStorage.getItem('ryadom_theme');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.dataset.theme = 'dark';
+        }
+    })();
+    </script>
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/layout.css">
     <link rel="stylesheet" href="/css/components.css">
     <link rel="stylesheet" href="/css/pages.css">
 </head>
 <body>
-    <header class="header">
+    <header class="header" id="site-header">
         <div class="container header-inner">
             <a href="/" class="logo">рядом</a>
-            <nav class="main-nav">
-                <a href="/dashboard">Кабинет</a>
-                <a href="/requests">Заявки</a>
+            <nav class="main-nav" aria-label="Основная навигация">
+                <a class="nav-link" href="/#how-it-works">Как это работает</a>
+                <a class="nav-link" href="/#safety">Безопасность</a>
+                <a class="nav-link" href="/#partners">Партнёрам</a>
+                <a class="nav-link" href="/leaderboard">Рейтинг</a>
+                <a class="nav-link" href="/#guide">Инструкция</a>
+                <a class="nav-link" href="/#sustainability">О проекте</a>
+                <a class="nav-link" href="/faq">Вопросы и ответы</a>
             </nav>
             <nav id="header-nav" class="user-nav"></nav>
+            <div class="header-tools">
+                <button type="button" class="icon-btn" id="theme-btn" aria-label="Переключить тему">☾</button>
+                <button type="button" class="icon-btn burger" id="burger-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Открыть меню"><span></span></button>
+            </div>
         </div>
+        <nav class="drawer" id="mobile-drawer" aria-label="Мобильное меню" aria-hidden="true">
+            <a class="drawer-link" href="/">Главная</a>
+            <a class="drawer-link" href="/dashboard">Кабинет</a>
+            <a class="drawer-link" href="/requests">Заявки</a>
+            <div class="drawer-actions" id="drawer-actions"></div>
+            <p class="drawer-note">Платформа адресной помощи. Не является службой экстренной или медицинской помощи.</p>
+        </nav>
     </header>
 
     <main id="app">
-        <div class="container narrow">
-            <h1>Отвечаем честно</h1>
-            <p class="section-sub">Частые вопросы</p>
-            <p>Собрали главное, чтобы вам было проще сделать первый шаг.</p>
+        <div class="container narrow" style="padding-top:26px;padding-bottom:80px">
+            <div class="page-head">
+                <p class="eyebrow">Отвечаем честно</p>
+                <h1 class="page-title">Частые вопросы</h1>
+                <p class="section-sub">Собрали главное, чтобы вам было проще сделать первый шаг.</p>
+            </div>
 
             <div class="faq-list">
                 <details class="faq-item"><summary>Кто может обратиться за помощью?</summary><p>Пациент, которому требуется бытовая помощь или поддержка, может оставить заявку через личный кабинет. Перед организацией помощи необходимо убедиться, что выбранный формат допустим в госпитале.</p></details>
@@ -40,9 +66,8 @@
                 <details class="faq-item"><summary>Как пациент и волонтёр общаются между собой?</summary><p>После того как волонтёр взял заявку в работу, у обоих участников появляется личный чат по этой заявке. Чат видят только пациент, волонтёр и координатор проекта.</p></details>
             </div>
 
-            <!-- Исправление из Ивахненко.docx: возможность задать свой вопрос -->
-            <h2 style="margin-top:3rem">Задать свой вопрос</h2>
-            <form id="question-form" class="form">
+            <h2 style="margin-top:3rem;font-size:24px;font-weight:700">Задать свой вопрос</h2>
+            <form id="question-form" class="form" style="margin-top:14px">
                 <div class="form-field">
                     <label>Ваш вопрос</label>
                     <textarea name="question" rows="4" required></textarea>
@@ -55,8 +80,8 @@
 
     <footer class="footer">
         <div class="container">
-            <a href="/" class="btn btn-ghost">Вернуться на сайт</a>
-            <p>© 2025 Рядом.</p>
+            <p><a href="/" class="btn btn-ghost">Вернуться на сайт</a></p>
+            <p class="footer-bottom">© 2025 Рядом.</p>
         </div>
     </footer>
 
